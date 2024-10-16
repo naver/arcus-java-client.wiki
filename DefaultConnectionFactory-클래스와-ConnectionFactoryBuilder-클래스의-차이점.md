@@ -4,13 +4,26 @@ ArcusClient 객체 생성 시 DefaultConnectionFactory 객체, 혹은 Connection
 
 ## DefaultConnectionFactory
 
-ArcusClient 클래스의 생성자를 통해 ArcusClient 객체 생성 시 필요로 하는 객체입니다. DefaultConnectionFactory 클래스는 ZooKeeper를 사용하는 ARCUS 캐시 클러스터가 아닌, 고정된 크기의 캐시 서버 목록에 연결할 때 사용합니다. 내부의 매개변수와 플래그는 모두 기본 값으로 설정되어 있으며, 이를 변경하기 위해서는 DefaultConnectionFactory 클래스를 상속받는 별도의 클래스를 생성하여 Getter 메소드의 반환 값을 수정해야 합니다.
+ArcusClient 클래스의 생성자를 통해 ArcusClient 객체 생성 시 필요로 하는 객체입니다.
+
+```java
+InetSocketAddress address = new InetSocketAddress("127.0.0.1", 11211);
+ArcusClient client = new ArcusClient(new DefaultConnectionFactory(), Collections.singletonList(address));
+```
+
+DefaultConnectionFactory 클래스는 ZooKeeper를 사용하는 ARCUS 캐시 클러스터가 아닌, 고정된 크기의 캐시 서버 목록에 연결할 때 사용합니다. 내부의 매개변수와 플래그는 모두 기본 값으로 설정되어 있으며, 이를 변경하기 위해서는 DefaultConnectionFactory 클래스를 상속받는 별도의 클래스를 생성하여 Getter 메소드의 반환 값을 수정해야 합니다.
 
 DefaultConnectionFactory 클래스는 고정된 크기의 캐시 서버 목록에 연결하기 위해 필요하기 때문에, 내부 매개변수와 플래그가 ARCUS 캐시 클러스터의 동작과 맞지 않는 부분이 있습니다. 
 
 ## ConnectionFactoryBuilder
 
-ArcusClient 클래스의 public static 메소드를 통해 ArcusClient 객체 생성 시 필요로 하는 객체입니다. ConnectionFactoryBuilder 클래스는 ARCUS 캐시 클러스터에 연결할 때 사용합니다. Builder 패턴을 사용하여 내부의 매개변수와 플래그를 설정할 수 있고, 기본 값으로 설정할 경우 ARCUS 캐시 클러스터의 동작과 잘 맞도록 설계되어 있습니다.
+ArcusClient 클래스의 public static 메소드를 통해 ArcusClient 객체 생성 시 필요로 하는 객체입니다.
+
+```java
+ArcusClient client = ArcusClient.createArcusClient("127.0.0.1:2181", "service_code", new ConnectionFactoryBuilder());
+```
+
+ConnectionFactoryBuilder 클래스는 ARCUS 캐시 클러스터에 연결할 때 사용합니다. Builder 패턴을 사용하여 내부의 매개변수와 플래그를 설정할 수 있고, 기본 값으로 설정할 경우 ARCUS 캐시 클러스터의 동작과 잘 맞도록 설계되어 있습니다.
 
 # 구체적인 차이점
 
