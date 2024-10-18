@@ -59,10 +59,10 @@ timeoutExceptionThreshold 매개변수는 특정 캐시 서버에서 Timeout 오
 
 ## timeoutDurationThreshold
 
-timeoutDurationThreshold 매개변수는 특정 캐시 서버에서 Timeout 오류의 연속 발생 횟수가 timeoutExceptionThreshold 값 이상일 때, 가장 마지막에 발생한 Timeout 오류의 지연 시간이 timeoutDurationThreshold 값 이상일 경우에만 해당 캐시 서버와의 연결을 잠시 끊습니다. 해당 매개변수는 밀리세컨드 단위입니다.
+timeoutDurationThreshold 매개변수는 특정 캐시 서버에서 Timeout 오류의 연속 발생 횟수가 timeoutExceptionThreshold 값 이상일 때 정말로 연결을 끊을지 확인하는 밀리세컨드 단위의 매개변수입니다. Timeout이 timeoutDurationThreshold 값 이상의 시간동안 지속되면서 연속으로 발생하면 재연결을 시도합니다.
 
 - DefaultConnectionFactory - 0 : Timeout 오류의 연속 발생 횟수가 timeoutExceptionThreshold 값 이상이면 항상 연결을 끊습니다.
-- ConnectionFactoryBuilder - 1000 : Timeout 오류의 연속 발생 횟수가 timeoutExceptionThreshold 값 이상이어도, 가장 마지막에 발생한 Timeout 오류의 지연 시간이 1초 이상인 경우에만 연결을 끊습니다.
+- ConnectionFactoryBuilder - 1000 : Timeout이 1초 이상 지속되면서 연속으로 timeoutExceptionThreshold 값 이상의 횟수로 발생하면 연결을 끊습니다.
 
 ## maxReconnectDelay
 
