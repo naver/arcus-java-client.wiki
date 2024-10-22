@@ -32,7 +32,7 @@ Element/Entry | Element 캐시에 저장된 객체로 키-값, 메타데이터(�
 
 기능 | Ehcache2 | Ehcache3 | 설명
 -- | -- | -- | --
-copyOnRead / copyOnWrite | O | X | ehcache2 에서 동시성 문제를 해결하기 위해 있던 설정입니다. ehcache3 에서 자료구조를 concurrentMap 을 사용하여 해결함으로서 사라졌습니다.
+copyOnRead / copyOnWrite | O | X | ehcache2 에서 동시성 문제를 해결하기 위해 있던 설정입니다. 읽기나 쓰기 작업을 할때에 복사본에다가 수행하여 동시성 문제를 해결하였습니다. ehcache3 에서 자료구조를 concurrentMap 을 사용하여 해결함으로서 사라졌습니다.
 memoryStoreEvictionPolicy(LRU) | O | X | LRU 정책은 ehcache3 의 디폴트 정책이 되었으며 변경은 할 수 없다. 
 eternal | O | X | eternal 은 더 이상 지원하지 않습니다.
 diskExpiryThreadIntervalSeconds | O | X | 이는 일정시간 마다 디스크 안의 데이터의 만료를 체크하는 설정으로 ehcache3 에서는 disk 를 영구저장소 목적으로 활용하며 사라졌습니다.
