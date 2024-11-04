@@ -29,15 +29,18 @@ IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하�
 
 50ms 내 응답이 없으면 비멱등 연산들을 모두 취소 처리하고 SwitchOver 작업을 진행한다.
 
+- OperationStatus가 MOVING일 때 (캐시 노드로부터 SwitchOver 응답 수신) - 비멱등 포함
+
 ### IO 스레드가 즉시 SwitchOver를 수행하는 경우
 
+만약 Old Master의 Read 큐에 아무런 연산이 없음에도 delayed switchover 로직에 의해
+50ms를 대기하는 문제가 발생한다.
 
+이러한 경우에는 즉시 Switch-over를 실행시켜 delayed switchover에 의하
+timeout이 발생하지 않도록 한다.
 
-- OperationStatus가 MOVING일 때 (캐시 노드로부터 SwitchOver 응답 수신) - 비멱등 포함
+즉시 Switch over를 진행해도 되는 케이스는 아래 두 가지이다.
+
 - Old Master의 ReadQ가 비어 있을 때 - 비멱등 포함
 - Old Master가 QueueReconnect 작업을 수행할 때 - 비멱등 취소
 - 관련 이슈 : https://github.com/naver/arcus-java-client/issues/471
-
-```
-각 경우에 즉시 스위치오버를 수행하는 이유 혹은 이러한 동작이 정확한 이유에 대한 설명 필요
-```
