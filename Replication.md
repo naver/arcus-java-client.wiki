@@ -3,8 +3,10 @@
 ## 배경
 
 ZK로부터 이벤트를 통해 SwitchOver를 감지할 때, Old Master의 Read 큐에 멱등하지 않은 연산이 존재하면 해당 연산이 New Master로 이동하여 캐시 서버에 연산이 중복 적용되는 문제가 발생한다. 
+
 예를 들어 incr 연산이 Old Master의 Read 큐에 존재할 경우, 이미 해당 연산은 서버에 적용이 된다.
 이후 New Master에 incr 연산이 그대로 move 될 경우 incr이 두 번 적용되는 문제가 발생한다.
+
 이를 해결하기 위해 Delayed SwitchOver를 구현하였다.
 
 https://github.com/naver/arcus-java-client/issues/233
