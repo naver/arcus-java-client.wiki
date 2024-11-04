@@ -22,6 +22,6 @@ IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하�
 
 ### IO 스레드가 즉시 SwitchOver를 수행하는 경우
 
-- OperationStatus가 MOVING일 때 (캐시 노드로부터 SwitchOver 응답 수신)
-- Old Master의 ReadQ가 비어 있을 때
-- Old Master가 QueueReconnect 작업을 수행할 때
+- OperationStatus가 MOVING일 때 (캐시 노드로부터 SwitchOver 응답 수신) - 비멱등 포함
+- Old Master의 ReadQ가 비어 있을 때 - 비멱등 포함
+- Old Master가 QueueReconnect 작업을 수행할 때 - 비멱등 취소
