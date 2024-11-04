@@ -4,7 +4,7 @@
 - FailOver: replGroup의 Master가 중지되었을 경우, Slave 노드 중 하나가 Master로 승격하는 동작
 
 Java Client에서는 위 두 동작을 감지하면 기존 replGroup 내의 Old Master가
-가진 모든 Op 인스턴스를 New Master에게 전달해주는 로직을 수행한다.
+가진 모든 Op 인스턴스를 New Master에게 전달해주는 로직을 수행한다.(input,read,write 큐에 있는 모든 연산)
 
 ## 배경
 
