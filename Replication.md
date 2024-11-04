@@ -25,11 +25,9 @@ https://github.com/naver/arcus-java-client/issues/233
 
 IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하여 SwitchOver를 진행한다.
 
-서버 응답 여부는 OperationStatus가 MOVING일 때 확인되며, 이 경우 SwitchOver를 진행한다.
+서버로부터의 응답 여부 확인 OperationStatus가 MOVING일 때 확인되며 이 경우에는 비멱등 연산을 포함하여 SwitchOver를 진행한다.
 
 50ms 내 응답이 없으면 비멱등 연산들을 모두 취소 처리하고 SwitchOver 작업을 진행한다.
-
-- OperationStatus가 MOVING일 때 (캐시 노드로부터 SwitchOver 응답 수신) - 비멱등 포함
 
 ### IO 스레드가 즉시 SwitchOver를 수행하는 경우
 
