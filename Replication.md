@@ -31,9 +31,12 @@ IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하�
 
 ### IO 스레드가 즉시 SwitchOver를 수행하는 경우
 
+
+
 - OperationStatus가 MOVING일 때 (캐시 노드로부터 SwitchOver 응답 수신) - 비멱등 포함
 - Old Master의 ReadQ가 비어 있을 때 - 비멱등 포함
 - Old Master가 QueueReconnect 작업을 수행할 때 - 비멱등 취소
+- 관련 이슈 : https://github.com/naver/arcus-java-client/issues/471
 
 ```
 각 경우에 즉시 스위치오버를 수행하는 이유 혹은 이러한 동작이 정확한 이유에 대한 설명 필요
