@@ -11,7 +11,7 @@ https://github.com/naver/arcus-java-client/issues/233
 캐시 서버로부터 `SWITCHOVER`, `REPL_SLAVE` 응답을 50ms 동안 기다리며 SwitchOver를 지연시켜 위 문제를 해결한다.
 
 - 50ms 내에 서버로부터 응답을 받으면 SwitchOver 작업 수행
-- 50ms 동안 응답이 없으면 멱등한 Op에 대해서만 SwitchOver 작업 수행
+- 50ms 동안 응답이 없으면 멱등한 Op에 대해서만 SwitchOver 작업 수행후 Old Master에서 New Master로 이관
 - SwitchOver 작업은 ChangeRole과 MoveOperation으로 구성
 
 IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하여 SwitchOver를 진행한다.
