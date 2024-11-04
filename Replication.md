@@ -26,8 +26,15 @@ https://github.com/naver/arcus-java-client/issues/233
 
 
 ## 동작
+Delayed SwitchOver는 앞선 조건을 만족하는 특정 ReplicationGroup을 대상으로 진행된다.
 
-캐시 서버로부터 `SWITCHOVER`, `REPL_SLAVE` 응답을 50ms 동안 기다리며 SwitchOver를 지연시켜 위 문제를 해결한다.
+MemcachedConnection 내의 DelayedSwitchoverGroups 라는 클래스에 의해 대상 그룹들이 관리되며
+내부적으로는 SortedSet<Long, MemcachedReplicaGroup> 자료구조를 사용한다.
+
+맵의 Key인 Long 타입의 경우 해당 Group이 Map에 put된 시점을 기록하고 있으며
+IO 스레드가 루프를 돌며 delayedSwitchOver의 Long 값과 현재 시간을 비교할 때 사용된다.
+
+IO 스레드가 비교를 통해 50ms가 경과하였을 경우와 그렇지 않은 경우에 대해 아래와 같이 SwitchOver를 진행한다.
 
 - 50ms 내에 서버로부터 응답을 받으면 SwitchOver 작업 수행
 - 50ms 동안 응답이 없으면 SwitchOver 작업 수행후 멱등한 Op에 대해서만 Old Master에서 New Master로 이관
@@ -36,9 +43,9 @@ https://github.com/naver/arcus-java-client/issues/233
   - MoveOperation : Old Master가 가진 모든 OP 객체를 New Master에게 옮기는 작업, 멱등하지 않은 연산의 경우 move 대신 cancel 가능
 
 
-IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하여 SwitchOver를 진행한다.
-
 서버로부터의 응답 여부 확인은 OperationStatus가 MOVING일 때 확인되며 이 경우에는 비멱등 연산을 포함하여 SwitchOver를 진행한다.
+
+(OperationStatus가 MOVING으로 바뀌는 것은 서버로부터 `SWITCHOVER`, `REPL_SLAVE`을 응답을 받았을 때 변경된다)
 
 50ms 내 응답이 없으면 비멱등 연산들을 모두 취소 처리하고 SwitchOver 작업을 진행한다.
 
