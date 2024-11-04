@@ -2,7 +2,7 @@
 
 ## 배경
 
-ZK로부터 이벤트를 통해 SwitchOver를 감지할 때, Old Master의 Read 큐에 멱등하지 않은 연산이 존재하면 해당 연산이 New Master로 이동하여 캐시 서버에 연산이 중복 적용되는 문제가 발생한다. 이를 해결하기 위해 Delayed SwitchOver를 구현하였다.
+ZK로부터 이벤트를 통해 SwitchOver를 감지할 때, Old Master의 Read 큐에 멱등하지 않은 연산(대표적인 예시로 incr, decr 연산)이 존재하면 해당 연산이 New Master로 이동하여 캐시 서버에 연산이 중복 적용되는 문제가 발생한다. 이를 해결하기 위해 Delayed SwitchOver를 구현하였다.
 
 https://github.com/naver/arcus-java-client/issues/233
 
