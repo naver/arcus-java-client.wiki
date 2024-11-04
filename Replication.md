@@ -20,9 +20,6 @@ https://github.com/naver/arcus-java-client/issues/233
   - ChangeRole : MemcachdGroup 내에서 Master <-> Slave 간의 Role 교체하는 작업
   - MoveOperation : Old Master가 가진 모든 OP 객체를 New Master에게 옮기는 작업, 멱등하지 않은 연산의 경우 move 대신 cancel 가능
 
-```
-ChangeRole, MoveOperation에 대한 설명 필요
-```
 
 IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하여 SwitchOver를 진행한다.
 
