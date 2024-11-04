@@ -14,6 +14,10 @@ https://github.com/naver/arcus-java-client/issues/233
 - 50ms 동안 응답이 없으면 SwitchOver 작업 수행후 멱등한 Op에 대해서만 Old Master에서 New Master로 이관
 - SwitchOver 작업은 ChangeRole과 MoveOperation으로 구성
 
+```
+ChangeRole, MoveOperation에 대한 설명 필요
+```
+
 IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하여 SwitchOver를 진행한다.
 
 서버 응답 여부는 OperationStatus가 MOVING일 때 확인되며, 이 경우 SwitchOver를 진행한다.
@@ -25,3 +29,7 @@ IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하�
 - OperationStatus가 MOVING일 때 (캐시 노드로부터 SwitchOver 응답 수신) - 비멱등 포함
 - Old Master의 ReadQ가 비어 있을 때 - 비멱등 포함
 - Old Master가 QueueReconnect 작업을 수행할 때 - 비멱등 취소
+
+```
+각 경우에 즉시 스위치오버를 수행하는 이유 혹은 이러한 동작이 정확한 이유 설명 필요
+```
