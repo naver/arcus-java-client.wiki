@@ -17,6 +17,8 @@ https://github.com/naver/arcus-java-client/issues/233
 - 50ms 내에 서버로부터 응답을 받으면 SwitchOver 작업 수행
 - 50ms 동안 응답이 없으면 SwitchOver 작업 수행후 멱등한 Op에 대해서만 Old Master에서 New Master로 이관
 - SwitchOver 작업은 ChangeRole과 MoveOperation으로 구성
+  - ChangeRole : MemcachdGroup 내에서 Master <-> Slave 간의 Role 교체하는 작업
+  - MoveOperation : Old Master가 가진 모든 OP 객체를 New Master에게 옮기는 작업, 멱등하지 않은 연산의 경우 move 대신 cancel 가능
 
 ```
 ChangeRole, MoveOperation에 대한 설명 필요
