@@ -1,0 +1,27 @@
+# Delayed SwitchOver
+
+## 배경
+
+ZK로부터 이벤트를 통해 SwitchOver를 감지할 때, Old Master의 Read 큐에 멱등하지 않은 연산이 존재하면 해당 연산이 New Master로 이동하여 캐시 서버에 연산이 중복 적용되는 문제가 발생한다. 이를 해결하기 위해 Delayed SwitchOver를 구현하였다.
+
+https://github.com/naver/arcus-java-client/issues/233
+
+## 동작
+
+캐시 서버로부터 `SWITCHOVER`, `REPL_SLAVE` 응답을 50ms 동안 기다리며 SwitchOver를 지연시켜 위 문제를 해결한다.
+
+- 50ms 내에 서버로부터 응답을 받으면 SwitchOver 작업 수행
+- 50ms 동안 응답이 없으면 멱등한 Op에 대해서만 SwitchOver 작업 수행
+- SwitchOver 작업은 ChangeRole과 MoveOperation으로 구성
+
+IO 스레드가 루프를 돌며 delayedSwitchOver의 타임아웃을 확인하여 SwitchOver를 진행한다.
+
+서버 응답 여부는 OperationStatus가 MOVING일 때 확인되며, 이 경우 SwitchOver를 진행한다.
+
+50ms 내 응답이 없으면 비멱등 연산들을 모두 취소 처리하고 SwitchOver 작업을 진행한다.
+
+### IO 스레드가 즉시 SwitchOver를 수행하는 경우
+
+- OperationStatus가 MOVING일 때 (캐시 노드로부터 SwitchOver 응답 수신)
+- Old Master의 ReadQ가 비어 있을 때
+- Old Master가 QueueReconnect 작업을 수행할 때
