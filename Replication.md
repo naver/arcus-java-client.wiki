@@ -16,6 +16,12 @@ Java Client는 두 가지 방식으로 SwitchOver를 감지합니다:
 
 서버로부터 직접 응답을 받는 경우에는 해당 연산이 서버에 반영되지 않아 문제가 발생하지 않습니다. 그러나 ZK 이벤트를 통해 SwitchOver를 감지할 때는 문제가 발생할 수 있습니다.
 
+```
+서버로부터 직접 응답을 받는 경우에는 해당 연산이 서버에 반영되지 않아 문제가 발생하지 않습니다.
+
+이 문장의 의미를 더 알기 쉽게 풀어서 예시와 함께 설명 필요
+```
+
 예를 들어, Old Master의 Read 큐에 멱등하지 않은 연산(예: incr)이 존재하는 경우, 이미 서버에 적용된 연산이 New Master로 이동하여 중복 적용되는 문제가 발생할 수 있습니다. 이러한 문제를 해결하기 위해 Delayed SwitchOver를 구현하였습니다.
 
 관련 이슈: https://github.com/naver/arcus-java-client/issues/233
@@ -30,6 +36,12 @@ IO 스레드는 50ms를 기준으로 다음과 같이 동작합니다:
 1. 50ms 내에 서버 응답 수신 시: 모든 연산을 포함하여 SwitchOver 수행
 2. 50ms 동안 응답이 없을 시: 멱등한 연산만 New Master로 이관
 
+```
+50ms 내에 서버 응답 수신 시, 50ms 동안 응답이 없을 시
+
+어떤 응답을 수신해야 하는지 설명 필요
+```
+
 ### SwitchOver 작업 구성
 SwitchOver는 두 가지 주요 작업으로 구성됩니다:
 1. ChangeRole: MemcachedGroup 내 Master와 Slave 간 역할 교체
@@ -41,5 +53,9 @@ SwitchOver는 두 가지 주요 작업으로 구성됩니다:
 다음 두 가지 경우에는 50ms 대기 없이 즉시 SwitchOver를 실행합니다:
 1. Old Master의 ReadQ가 비어있는 경우 (비멱등 연산 포함)
 2. Old Master가 QueueReconnect 작업을 수행하는 경우 (비멱등 연산 취소)
+
+```
+두 가지 경우에 대해 즉시 스위치오버를 수행해야 하는 이유, 혹은 그렇게 동작하는 것이 정확한 이유 설명 필요
+```
 
 관련 이슈: https://github.com/naver/arcus-java-client/issues/471
