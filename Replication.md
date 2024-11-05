@@ -6,7 +6,7 @@
 
 Java Client는 위 두 동작을 감지하면 아래의 두 가지 동작을 수행해야 합니다.
 
-- 기존 replGroup의 Old Master가 보유한 모든 Operation 인스턴스(input, read, write 큐의 모든 연산)를 New Master로 전달합니다.
+- 기존 replGroup의 Old Master가 보유한 모든 Operation 인스턴스(input, write, read 큐의 모든 연산)를 New Master로 전달합니다.
 - MemcachedReplicaGroup 내의 캐시 노드의 Role을 변경합니다.
 
 ## 배경
