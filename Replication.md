@@ -1,7 +1,7 @@
 # Delayed SwitchOver
 
 ## SwitchOver와 FailOver의 이해
-- SwitchOver: 복제 기능에서 replGroup 내 Master와 Slave 간의 계획된 역할 전환
+- SwitchOver: 복제 기능에서 replGroup 내 Master와 Slave 간의 역할 전환
 - FailOver: replGroup의 Master 노드 중단 시 Slave 노드가 Master로 자동 승격되는 과정
 
 Java Client는 위 두 동작을 감지하면 기존 replGroup의 Old Master가 보유한 모든 Operation 인스턴스(input, read, write 큐의 모든 연산)를 New Master로 전달합니다.
