@@ -51,7 +51,7 @@ delayed SwitchOver 로직에 의해 50ms 만큼의 대기를 한 뒤 SwitchOver�
 
 이러한 단점을 완화하기 위해 즉시 SwitchOver가 가능한 아래의 두 가지 경우에서는 50ms만큼의 delay를 시키지 않고 곧바로 SwtichOver 작업을 수행합니다.
 
-1. Old Master의 ReadQ가 비어있는 경우 : `이 경우의 동작이 정확한 이유` (비멱등 연산 포함)
-2. Old Master가 QueueReconnect 작업을 수행하는 경우 : `이 경우의 동작이 정확한 이유` (비멱등 연산 취소)
+1. Old Master의 ReadQ가 비어있는 경우 : 캐시 서버에 write된 연산이 없기 때문에 비멱등 연산 포함하여 Switch Over 가능
+2. Old Master가 QueueReconnect 작업을 수행하는 경우 : redistribute 설정 시, 비멱등 연산이 수행될 수 있기에 비멱등 연산을 취소하고 Switch Over
 
 관련 이슈: https://github.com/naver/arcus-java-client/issues/471
