@@ -33,22 +33,22 @@ ConnectionFactoryBuilder 클래스는 ARCUS 캐시 클러스터에 연결할 때
 
 failureMode 매개변수는 캐시 연산 실패 시 어떤 동작을 수행할 것인지를 나타냅니다.
 
-- DefaultConnectionFactory - Redistribute : 연산 실패 시 다음 캐시 서버에게 연산 재요청
-- ConnectionFactoryBuilder - Cancel : 연산 실패 시 연산 취소. ARCUS 캐시 클러스터에 연산을 반복적으로 재요청하면 서버에 과도한 부하가 발생할 수 있어 항상 취소하도록 설정
+- DefaultConnectionFactory - Redistribute : 연산 실패 시 다음 캐시 서버에게 연산을 재요청합니다.
+- ConnectionFactoryBuilder - Cancel : 연산 실패 시 연산 취소. ARCUS 캐시 클러스터에 연산을 반복적으로 재요청하면 서버에 과도한 부하가 발생할 수 있어 항상 취소합니다.
 
 ## hashAlg
 
 hashAlg 매개변수는 캐시 키 문자열에 대한 해시 값을 생성할 알고리즘을 선택합니다. 
 
-- DefaultConnectionFactory - NATIVE_HASH : `String#hashCode()` 메소드 사용
-- ConnectionFactoryBuilder - KETAMA_HASH : MD5 알고리즘 기반의 Consistent Hashing을 수행하여 ARCUS 캐시 클러스터의 해시 링을 생성
+- DefaultConnectionFactory - NATIVE_HASH : `String#hashCode()` 메소드를 사용합니다.
+- ConnectionFactoryBuilder - KETAMA_HASH : MD5 알고리즘 기반의 Consistent Hashing을 수행하여 ARCUS 캐시 클러스터의 해시 링을 생성합니다.
 
 ## locator
 
 locator 매개변수는 캐시 서버가 여러 개일 경우, 이를 어떤 방식으로 관리하고 특정 캐시 키를 어떤 캐시 서버에 요청할 지를 결정합니다.
 
-- DefaultConnectionFactory - ArrayModNodeLocator : ArcusClient 생성자에 입력한 캐시 서버 주소 목록과 동일한 순서의 배열로 캐시 서버 목록을 관리하며, 주어진 캐시 키의 `String#hashCode() % nodes.length` 값으로 연산을 요청할 캐시 서버 선택
-- ConnectionFactoryBuilder - ArcusKetamaNodeLocator : ZooKeeper에 등록된 cache_list znode를 기반으로 캐시 서버 목록을 가져오며, Consistent Hashing을 수행하여 ARCUS 캐시 클러스터를 해시 링 형태로 관리. 주어진 캐시 키에도 동일한 해싱을 수행하고 해시 링에서 해당 캐시 키를 담당하는 캐시 서버 선택
+- DefaultConnectionFactory - ArrayModNodeLocator : ArcusClient 생성자에 입력한 캐시 서버 주소 목록과 동일한 순서의 배열로 캐시 서버 목록을 관리하며, 주어진 캐시 키의 `String#hashCode() % nodes.length` 값으로 연산을 요청할 캐시 서버를 선택합니다. 
+- ConnectionFactoryBuilder - ArcusKetamaNodeLocator : ZooKeeper에 등록된 cache_list znode를 기반으로 캐시 서버 목록을 가져오며, Consistent Hashing을 수행하여 ARCUS 캐시 클러스터를 해시 링 형태로 관리. 주어진 캐시 키에도 동일한 해싱을 수행하고 해시 링에서 해당 캐시 키를 담당하는 캐시 서버를 선택합니다.
 
 ## timeoutExceptionThreshold
 
