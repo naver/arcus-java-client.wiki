@@ -66,7 +66,7 @@ timeoutDurationThreshold 매개변수는 특정 캐시 서버에서 Timeout 오�
 
 ## maxReconnectDelay
 
-maxReconnectDelay 매개변수는 캐시 서버와의 연결이 해제된 경우, 얼마나 기다린 후에 재연결을 시도할지를 결정하는 초 단위의 값입니다. 재연결에 실패하면 maxReconnectDelay 값만큼 기다린 후에 재연결 시도를 반복합니다.
+maxReconnectDelay 매개변수는 캐시 서버와의 연결이 해제된 경우, 얼마나 기다린 후에 재연결을 시도할지를 결정하는 초 단위의 값입니다. 재연결에 실패하면 다시 maxReconnectDelay 값만큼 기다린 후 재연결 시도를 반복합니다.
 
 - DefaultConnectionFactory - 30 : 캐시 서버와의 연결이 해제되면 30초 후에 재연결을 시도합니다.
 - ConnectionFactoryBuilder - 1 : 캐시 서버와의 연결이 해제되면 1초 후에 재연결을 시도합니다.
