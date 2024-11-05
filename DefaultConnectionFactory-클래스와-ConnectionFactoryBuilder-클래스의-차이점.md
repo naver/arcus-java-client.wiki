@@ -40,7 +40,7 @@ failureMode 매개변수는 캐시 연산 실패 시 어떤 동작을 수행할 
 
 hashAlg 매개변수는 캐시 키 문자열에 대한 해시 값을 생성할 알고리즘을 선택합니다. 
 
-- DefaultConnectionFactory - NATIVE_HASH : `String#hashCode()` 메소드를 사용합니다.
+- DefaultConnectionFactory - NATIVE_HASH : `String#hashCode()` 메소드 사용
 - ConnectionFactoryBuilder - KETAMA_HASH : MD5 알고리즘 기반의 Consistent Hashing을 수행하여 ARCUS 캐시 클러스터의 해시 링을 생성
 
 ## locator
