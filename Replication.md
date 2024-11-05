@@ -14,7 +14,13 @@ Java Client는 두 가지 방식으로 SwitchOver를 감지합니다:
 1. 서버로부터의 직접 응답 (`SWITCHOVER`, `REPL_SLAVE`)
 2. ZooKeeper(ZK)로부터의 이벤트
 
-서버로부터 직접 응답을 받는 경우에는 해당 연산이 서버에 반영되지 않습니다.즉, 멱등하지 않은 연산 또한 캐시 서버에 반영 되지 않기에 아래의 문제가 발생하지 않습니다.
+서버로부터 직접 응답을 받는 경우에는 해당 연산이 서버에 반영되지 않습니다. 즉, 멱등하지 않은 연산 또한 캐시 서버에 반영 되지 않기에 아래의 문제가 발생하지 않습니다.
+
+```
+서버로부터 직접 응답을 받는 경우에는 해당 연산이 서버에 반영되지 않습니다.
+
+`SWITCHOVER`, `REPL_SLAVE` 두 응답이 어떤 경우에 발생하는 응답인지, 이 응답을 받았을 땐 왜 연산이 반영되지 않았는지에 대한 설명 필요
+```
 
 그러나 ZK 이벤트를 통해 SwitchOver를 감지할 때는 다음과 같은 문제가 발생할 수 있습니다.
 
@@ -40,12 +46,11 @@ SwitchOver는 두 가지 주요 작업으로 구성됩니다:
 서버로부터 `SWITCHOVER` 또는 `REPL_SLAVE` 응답을 받아 OperationStatus가 MOVING 상태가 되면, 비멱등 연산을 포함한 전체 SwitchOver가 진행됩니다. 50ms 내 응답이 없으면 비멱등 연산을 취소하고 SwitchOver를 수행합니다.
 
 ### 즉시 SwitchOver 실행 조건
-delayed swtchOver 로직에 의해 50ms 만큼의 대기를 한 뒤 switchover를 진행할 경우 Operation 객체의 타임아웃을 유발 할 수도 있습니다.
+delayed SwitchOver 로직에 의해 50ms 만큼의 대기를 한 뒤 SwitchOver를 진행할 경우 Operation 객체의 타임아웃을 유발 할 수도 있습니다.
 
 이러한 단점을 완화하기 위해 즉시 SwitchOver가 가능한 아래의 두 가지 경우에서는 50ms만큼의 delay를 시키지 않고 곧바로 SwtichOver 작업을 수행합니다.
 
-
-1. Old Master의 ReadQ가 비어있는 경우 (비멱등 연산 포함)
-2. Old Master가 QueueReconnect 작업을 수행하는 경우 (비멱등 연산 취소)
+1. Old Master의 ReadQ가 비어있는 경우 : `이 경우의 동작이 정확한 이유` (비멱등 연산 포함)
+2. Old Master가 QueueReconnect 작업을 수행하는 경우 : `이 경우의 동작이 정확한 이유` (비멱등 연산 취소)
 
 관련 이슈: https://github.com/naver/arcus-java-client/issues/471
