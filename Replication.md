@@ -29,8 +29,8 @@ Map의 Key(Long 타입)는 해당 Group이 Map에 추가된 시점을 기록하�
 
 ### SwitchOver 실행 조건
 IO 스레드는 50ms를 기준으로 다음과 같이 동작합니다:
-1. 50ms 내에 서버 응답 수신 시: 모든 연산을 포함하여 SwitchOver 수행
-2. 50ms 동안 응답이 없을 시: 멱등한 연산만 New Master로 이관
+1. 50ms 내에 서버로부터 (`SWITCHOVER`, `REPL_SLAVE`) 응답 수신 시: 모든 연산을 포함하여 SwitchOver 수행
+2. 50ms 내에 서버로부터 (`SWITCHOVER`, `REPL_SLAVE`) 응답 없을 시: 멱등한 연산만 New Master로 이관
 
 ```
 50ms 내에 서버 응답 수신 시, 50ms 동안 응답이 없을 시
