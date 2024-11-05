@@ -32,12 +32,6 @@ IO 스레드는 50ms를 기준으로 다음과 같이 동작합니다:
 1. 50ms 내에 서버로부터 (`SWITCHOVER`, `REPL_SLAVE`) 응답 수신 시: 모든 연산을 포함하여 SwitchOver 수행
 2. 50ms 내에 서버로부터 (`SWITCHOVER`, `REPL_SLAVE`) 응답 없을 시: 멱등한 연산만 New Master로 이관
 
-```
-50ms 내에 서버 응답 수신 시, 50ms 동안 응답이 없을 시
-
-어떤 응답을 수신해야 하는지 설명 필요
-```
-
 ### SwitchOver 작업 구성
 SwitchOver는 두 가지 주요 작업으로 구성됩니다:
 1. ChangeRole: MemcachedGroup 내 Master와 Slave 간 역할 교체
@@ -46,7 +40,11 @@ SwitchOver는 두 가지 주요 작업으로 구성됩니다:
 서버로부터 `SWITCHOVER` 또는 `REPL_SLAVE` 응답을 받아 OperationStatus가 MOVING 상태가 되면, 비멱등 연산을 포함한 전체 SwitchOver가 진행됩니다. 50ms 내 응답이 없으면 비멱등 연산을 취소하고 SwitchOver를 수행합니다.
 
 ### 즉시 SwitchOver 실행 조건
-다음 두 가지 경우에는 50ms 대기 없이 즉시 SwitchOver를 실행합니다:
+delayed swtchOver 로직에 의해 50ms 만큼의 대기를 한 뒤 switchover를 진행할 경우 Operation 객체의 타임아웃을 유발 할 수도 있습니다.
+
+이러한 단점을 완화하기 위해 즉시 SwitchOver가 가능한 아래의 두 가지 경우에서는 50ms만큼의 delay를 시키지 않고 곧바로 SwtichOver 작업을 수행합니다.
+
+
 1. Old Master의 ReadQ가 비어있는 경우 (비멱등 연산 포함)
 2. Old Master가 QueueReconnect 작업을 수행하는 경우 (비멱등 연산 취소)
 
