@@ -48,8 +48,4 @@ delayed swtchOver 로직에 의해 50ms 만큼의 대기를 한 뒤 switchover�
 1. Old Master의 ReadQ가 비어있는 경우 (비멱등 연산 포함)
 2. Old Master가 QueueReconnect 작업을 수행하는 경우 (비멱등 연산 취소)
 
-```
-두 가지 경우에 대해 즉시 스위치오버를 수행해야 하는 이유, 혹은 그렇게 동작하는 것이 정확한 이유 설명 필요
-```
-
 관련 이슈: https://github.com/naver/arcus-java-client/issues/471
