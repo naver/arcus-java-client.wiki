@@ -1,4 +1,11 @@
-### Switchover 처리
+## Failover 처리
+Replication으로 운영 중인 캐시 클러스터의 노드 중 MASTER 노드에 장애가 발생하면 Failover 처리가 시작된다. MASTER 노드에 장애가 발생하면 Java Client에서는 ZK Event를 통해 이 사실을 확인하게 된다.
+
+Java Client는 Failover에 대한 처리를 하기 위해 다음과 같은 작업을 진행한다.
+1. 기존 MASTER 노드에 존재하는 Read Queue의 멱등한 연산들을 새로운 MASTER 노드의 Write Queue로 이동시킨다.
+2. 기존 MASTER 노드에 존재하는 Input Queue, Write Queue의 연산들을 새로운 MASTER 노드의 Write Queue로 이동시킨다.
+
+## Switchover 처리
 java client 쪽에서 switchover에 대한 처리를 한다는 것은 
 1. 내부적으로 관리하는 커넥션, 노드 구성에 대한 ROLE을 클러스터 상태와 동일하도록 변경하고, 
 2. 기존 MASTER 노드의 Input Queue, Write Queue에 있는 Operation을 새로 MASTER가 된 노드에 그대로 이동시키는 것을 의미한다.
