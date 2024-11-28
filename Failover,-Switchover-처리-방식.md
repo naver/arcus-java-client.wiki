@@ -8,9 +8,9 @@ Java Client는 Failover에 대한 처리를 하기 위해 다음과 같은 작�
 ## Switchover 처리
 java client 쪽에서 switchover에 대한 처리를 한다는 것은 
 1. 내부적으로 관리하는 커넥션, 노드 구성에 대한 ROLE을 클러스터 상태와 동일하도록 변경하고, 
-2. 기존 MASTER 노드의 Input Queue, Write Queue에 있는 Operation을 새로 MASTER가 된 노드에 그대로 이동시키는 것을 의미한다.
-
-Read Queue에 있는 Operation은 멱등하냐 아니냐에 따라 새로운 MASTER 노드의 Write Queue로 이동시킬지, 취소시킬지가 결정된다.
+2. 기존 MASTER 노드의 Operation Queues에 있는 Operations을 새로운 MASTER 노드의 Write Queue에 그대로 이동시키는 것을 의미한다.
+   - Input Queue, Write Queue에 있는 Operation은 그대로 이동
+   - Read Queue에 있는 Operation은 멱등성 여부에 따라 이동시킬지, 취소(cancel)시킬지를 결정
 
 ### 즉시 Switchover 처리
 대부분의 경우 switchover에 대한 처리를 즉시 수행한다.
@@ -18,6 +18,7 @@ Read Queue에 있는 Operation은 멱등하냐 아니냐에 따라 새로운 MAS
 아래는 즉시 switchover 처리를 하는 경우들이다.
 
 - 서버로부터 SWITCHOVER / REPL_SLAVE 응답을 받았을 때
+    - 응답을 받은 Write 연산부터 Read Queue에 있는 다른 Write 연산들은 서버에서 처리되지 않았음이 보장된다.
     - 이미 기존 MASTER 노드가 switchover되어 SLAVE 노드가 되었음을 확인하는 것이므로 switcover 처리를 한다.
 
 - 서버로부터 SWITCHOVER / REPL_SLAVE 응답을 받지 못하고 ZK Event를 통해 switchover 확인했을 때
